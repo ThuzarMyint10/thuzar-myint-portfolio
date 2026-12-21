@@ -1,9 +1,7 @@
-import { FaDownload, FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
+import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
 import SectionHeader from "../common/SectionHeader";
 import { ABOUT_DATA } from "../../data/aboutData";
 import { EXPERIENCE } from "../../data/experienceData";
-
-const resumeUrl = `${import.meta.env.BASE_URL}ThuZar-Myint-CV.pdf`;
 
 const highlights = [
   "Laravel and PHP application development",
@@ -45,13 +43,6 @@ export default function CvSection() {
           <ul>
             {highlights.map((item) => <li key={item}>{item}</li>)}
           </ul>
-          <a className="cv-download" href={resumeUrl} download="ThuZar-Myint-CV.pdf">
-            <FaDownload aria-hidden="true" /> Download full CV <span aria-hidden="true">→</span>
-          </a>
-          <a className="cv-preview" href={resumeUrl} target="_blank" rel="noreferrer">
-            Preview CV
-          </a>
-          <p className="cv-file-note">PDF · Full employment and education history</p>
         </article>
 
         <article className="cv-card cv-career reveal d2">

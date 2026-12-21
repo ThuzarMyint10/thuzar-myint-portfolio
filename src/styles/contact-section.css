@@ -174,6 +174,26 @@
   transform: translateY(-2px);
 }
 
+.contact-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.contact-form-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contact-form-status.success {
+  color: #70d7a4;
+}
+
+.contact-form-status.error {
+  color: #ff9a9a;
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .contact-body {

@@ -153,8 +153,7 @@ h4 {
 }
 
 .nav-hire-btn,
-.primary-btn,
-.cv-download {
+.primary-btn {
   color: #fffefa;
   background: var(--primary);
   border-radius: 999px;
@@ -165,8 +164,7 @@ h4 {
 }
 
 .nav-hire-btn:hover,
-.primary-btn:hover,
-.cv-download:hover {
+.primary-btn:hover {
   background: var(--primary-dark);
   box-shadow: 0 8px 20px rgba(49, 95, 70, .17);
 }
@@ -199,9 +197,9 @@ h4 {
     "title avatar"
     "role avatar"
     "bio avatar"
-    "stats avatar"
-    "pills avatar"
-    "actions avatar";
+    "stats stats"
+    "pills pills"
+    "actions actions";
   align-content: center;
   align-items: center;
   column-gap: clamp(2rem, 7vw, 7rem);
@@ -220,7 +218,7 @@ h4 {
 
 .about-avatar .avatar-wrapper {
   position: relative;
-  width: clamp(280px, 34vw, 430px);
+  width: clamp(190px, 23vw, 280px);
   height: auto;
   aspect-ratio: .82;
   padding: 0;
@@ -307,7 +305,8 @@ h4 {
 
 .about-stats {
   grid-area: stats;
-  justify-content: flex-start;
+  width: 100%;
+  justify-content: space-evenly;
   gap: 0;
   margin-bottom: 1.4rem;
 }
@@ -339,14 +338,16 @@ h4 {
 
 .about-pills {
   grid-area: pills;
-  justify-content: flex-start;
-  max-width: 620px;
+  width: 100%;
+  justify-content: center;
+  max-width: none;
   margin-bottom: 1.6rem;
 }
 
 .about-actions {
   grid-area: actions;
-  justify-content: flex-start;
+  width: 100%;
+  justify-content: center;
   margin-bottom: 0;
 }
 
@@ -530,23 +531,6 @@ h4 {
   border-radius: 18px;
 }
 
-.cv-download {
-  padding: 12px 17px;
-}
-
-.cv-preview {
-  display: inline-flex;
-  margin-left: 14px;
-  color: var(--primary-dark);
-  font-size: 13px;
-  font-weight: 600;
-  text-underline-offset: 3px;
-}
-
-.cv-preview:hover {
-  color: var(--primary);
-}
-
 .cv-kicker,
 .cv-role,
 .cv-contact-links svg,
@@ -697,7 +681,7 @@ h4 {
   }
 
   .about-avatar .avatar-wrapper {
-    width: clamp(240px, 32vw, 350px);
+    width: clamp(170px, 24vw, 220px);
   }
 }
 
@@ -730,7 +714,7 @@ h4 {
   }
 
   .about-avatar .avatar-wrapper {
-    width: min(64vw, 300px);
+    width: min(52vw, 180px);
   }
 
   .about-badge-wrap {

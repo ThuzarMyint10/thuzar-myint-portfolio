@@ -1,27 +1,82 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { FaPhone, FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
 import SectionHeader from "../common/SectionHeader";
 
+const initialFormData = {
+  name: "",
+  email: "",
+  company: "",
+  phone: "",
+  details: "",
+};
+
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    details: "",
-  });
+  const [formData, setFormData] = useState(initialFormData);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState(null);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((currentData) => ({
+      ...currentData,
+      [e.target.name]: e.target.value,
+    }));
+    setSubmissionStatus(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company || "Not provided"}\nPhone: ${formData.phone || "Not provided"}\n\n${formData.details}`
-    );
-    window.location.href = `mailto:thuzarmyint795@gmail.com?subject=${subject}&body=${body}`;
+    if (isSubmitting) return;
+
+    const emailConfig = {
+      serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+    };
+    const missingConfig = Object.entries(emailConfig)
+      .filter(([, value]) => !value?.trim())
+      .map(([key]) => key);
+
+    if (missingConfig.length > 0) {
+      console.error(`Missing EmailJS configuration: ${missingConfig.join(", ")}`);
+      setSubmissionStatus({
+        type: "error",
+        message: "The message service is not configured yet. Please email me directly.",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmissionStatus(null);
+
+    try {
+      await emailjs.send(
+        emailConfig.serviceId,
+        emailConfig.templateId,
+        {
+          from_name: formData.name,
+          reply_to: formData.email,
+          company: formData.company || "Not provided",
+          phone: formData.phone || "Not provided",
+          message: formData.details,
+        },
+        { publicKey: emailConfig.publicKey },
+      );
+
+      setFormData(initialFormData);
+      setSubmissionStatus({
+        type: "success",
+        message: "Your message has been sent. I'll get back to you soon.",
+      });
+    } catch (error) {
+      console.error("Failed to send contact email:", error);
+      setSubmissionStatus({
+        type: "error",
+        message: "Your message could not be sent. Please try again or email me directly.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -98,23 +153,27 @@ export default function ContactSection() {
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="form-row">
               <div className="form-group">
-                <label>What's your name?</label>
+                <label htmlFor="contact-name">What's your name?</label>
                 <input
+                  id="contact-name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  // placeholder="John Smith"
+                  autoComplete="name"
+                  disabled={isSubmitting}
                   required
                 />
               </div>
               <div className="form-group">
-                <label>Best email to reach you</label>
+                <label htmlFor="contact-email">Best email to reach you</label>
                 <input
+                  id="contact-email"
                   name="email"
                   type="email"
                   value={formData.email}
                   onChange={handleChange}
-                  // placeholder="john@company.com"
+                  autoComplete="email"
+                  disabled={isSubmitting}
                   required
                 />
               </div>
@@ -122,37 +181,49 @@ export default function ContactSection() {
 
             <div className="form-row">
               <div className="form-group">
-                <label>Your company (if any)</label>
+                <label htmlFor="contact-company">Your company (if any)</label>
                 <input
+                  id="contact-company"
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  // placeholder="Acme Inc."
+                  disabled={isSubmitting}
                 />
               </div>
               <div className="form-group">
-                <label>Phone number (optional)</label>
+                <label htmlFor="contact-phone">Phone number (optional)</label>
                 <input
+                  id="contact-phone"
                   name="phone"
+                  type="tel"
                   value={formData.phone}
                   onChange={handleChange}
-                  // placeholder="+1 234 567 890"
+                  autoComplete="tel"
+                  disabled={isSubmitting}
                 />
               </div>
             </div>
 
             <div className="form-group">
-              <label>Tell me about the role or project</label>
+              <label htmlFor="contact-details">Tell me about the role or project</label>
               <textarea
+                id="contact-details"
                 name="details"
                 value={formData.details}
                 onChange={handleChange}
-                // placeholder="Share any details you'd like — role, stack, timeline..."
+                disabled={isSubmitting}
+                required
               />
             </div>
 
-            <button type="submit" className="contact-submit">
-              Send Message — I'll Reply Within 24hrs →
+            {submissionStatus && (
+              <p className={`contact-form-status ${submissionStatus.type}`} role="status" aria-live="polite">
+                {submissionStatus.message}
+              </p>
+            )}
+
+            <button type="submit" className="contact-submit" disabled={isSubmitting}>
+              {isSubmitting ? "Sending..." : "Send Message — I'll Reply Within 24hrs →"}
             </button>
           </form>
         </div>

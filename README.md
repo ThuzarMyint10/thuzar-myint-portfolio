@@ -42,7 +42,7 @@ The live websites provide context about each product. Project summaries describe
 
 ## CV
 
-The full CV is available from the portfolio's hero and CV sections. The downloadable PDF is stored at `public/ThuZar-Myint-CV.pdf`.
+The portfolio's CV section provides a summary of my profile, core strengths, and recent experience. It does not include a CV download or preview.
 
 Visit the portfolio to explore the projects and their live links.
 
@@ -71,3 +71,5 @@ The production build is generated in the `dist` directory. Deploy that directory
 - GitHub: [@ThuzarMyint10](https://github.com/ThuzarMyint10)
 - LinkedIn: [Thu Zar Myint](https://www.linkedin.com/in/thuzar-myint-a2a706258)
 - Email: [thuzarmyint795@gmail.com](mailto:thuzarmyint795@gmail.com)
+
+The contact form sends messages through EmailJS. Configure `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` in `.env.local`. The EmailJS template should use `from_name`, `reply_to`, `company`, `phone`, and `message` as its dynamic variables. The EmailJS private key is not needed in this browser app and must not be added to `VITE_` variables.
