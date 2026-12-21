@@ -1,5 +1,5 @@
 import { useState } from "react";
-import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
+import emailjs from "@emailjs/browser";
 import { FaPhone, FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
 import SectionHeader from "../common/SectionHeader";
 
@@ -69,11 +69,10 @@ export default function ContactSection() {
         message: "Your message has been sent. I'll get back to you soon.",
       });
     } catch (error) {
-      if (error instanceof EmailJSResponseStatus) {
-        console.error(`EmailJS request failed (${error.status}): ${error.text}`);
-      } else {
-        console.error("Failed to send contact email:", error);
-      }
+      console.error("EmailJS send failed:", {
+        status: error?.status,
+        response: error?.text ?? error?.message ?? String(error),
+      });
       setSubmissionStatus({
         type: "error",
         message: "Your message could not be sent. Please try again or email me directly.",
