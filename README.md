@@ -72,4 +72,4 @@ The production build is generated in the `dist` directory. Deploy that directory
 - LinkedIn: [Thu Zar Myint](https://www.linkedin.com/in/thuzar-myint-a2a706258)
 - Email: [thuzarmyint795@gmail.com](mailto:thuzarmyint795@gmail.com)
 
-The contact form sends messages through EmailJS. Configure `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` in `.env.local`. The EmailJS template should use `from_name`, `reply_to`, `company`, `phone`, and `message` as its dynamic variables. The EmailJS private key is not needed in this browser app and must not be added to `VITE_` variables.
+The contact form sends messages through EmailJS. Configure `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` in `.env.local`. The EmailJS template can use `name` or `from_name` for the sender's name, `email` or `reply_to` for their email, plus `company`, `phone`, and `message`. Set the template's Reply-To field to `{{reply_to}}`. The EmailJS private key is not needed in this browser app and must not be added to `VITE_` variables.

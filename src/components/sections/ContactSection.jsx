@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { createPortal } from "react-dom";
 import { FaPhone, FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
 import SectionHeader from "../common/SectionHeader";
 
@@ -15,6 +16,13 @@ export default function ContactSection() {
   const [formData, setFormData] = useState(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState(null);
+
+  useEffect(() => {
+    if (!submissionStatus) return undefined;
+
+    const timeoutId = window.setTimeout(() => setSubmissionStatus(null), 7000);
+    return () => window.clearTimeout(timeoutId);
+  }, [submissionStatus]);
 
   const handleChange = (e) => {
     setFormData((currentData) => ({
@@ -54,6 +62,8 @@ export default function ContactSection() {
         emailConfig.serviceId,
         emailConfig.templateId,
         {
+          name: formData.name,
+          email: formData.email,
           from_name: formData.name,
           reply_to: formData.email,
           company: formData.company || "Not provided",
@@ -219,18 +229,40 @@ export default function ContactSection() {
               />
             </div>
 
-            {submissionStatus && (
-              <p className={`contact-form-status ${submissionStatus.type}`} role="status" aria-live="polite">
-                {submissionStatus.message}
-              </p>
-            )}
-
             <button type="submit" className="contact-submit" disabled={isSubmitting}>
               {isSubmitting ? "Sending..." : "Send Message — I'll Reply Within 24hrs →"}
             </button>
           </form>
         </div>
       </div>
+
+      {submissionStatus && createPortal(
+        <div
+          className={`contact-toast ${submissionStatus.type}`}
+          role={submissionStatus.type === "error" ? "alert" : "status"}
+          aria-live={submissionStatus.type === "error" ? "assertive" : "polite"}
+          aria-atomic="true"
+        >
+          <span className="contact-toast-icon" aria-hidden="true">
+            {submissionStatus.type === "success" ? "✓" : "!"}
+          </span>
+          <div className="contact-toast-content">
+            <strong>
+              {submissionStatus.type === "success" ? "Message sent" : "Message not sent"}
+            </strong>
+            <p>{submissionStatus.message}</p>
+          </div>
+          <button
+            type="button"
+            className="contact-toast-close"
+            aria-label="Dismiss notification"
+            onClick={() => setSubmissionStatus(null)}
+          >
+            ×
+          </button>
+        </div>,
+        document.body,
+      )}
     </section>
   );
 }
