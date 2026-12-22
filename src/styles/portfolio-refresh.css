@@ -333,7 +333,7 @@ h4 {
   grid-area: actions;
   width: 100%;
   justify-content: center;
-  margin-bottom: 0;
+  margin-bottom: 1.5rem;
 }
 
 .primary-btn,
