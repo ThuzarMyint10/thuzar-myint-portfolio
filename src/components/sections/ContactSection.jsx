@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { createPortal } from "react-dom";
 import { FaPhone, FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
@@ -16,12 +16,12 @@ export default function ContactSection() {
   const [formData, setFormData] = useState(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState(null);
+  const notificationRef = useRef(null);
 
   useEffect(() => {
-    if (!submissionStatus) return undefined;
-
-    const timeoutId = window.setTimeout(() => setSubmissionStatus(null), 7000);
-    return () => window.clearTimeout(timeoutId);
+    if (submissionStatus && notificationRef.current && !notificationRef.current.open) {
+      notificationRef.current.showModal();
+    }
   }, [submissionStatus]);
 
   const handleChange = (e) => {
@@ -237,30 +237,34 @@ export default function ContactSection() {
       </div>
 
       {submissionStatus && createPortal(
-        <div
-          className={`contact-toast ${submissionStatus.type}`}
-          role={submissionStatus.type === "error" ? "alert" : "status"}
-          aria-live={submissionStatus.type === "error" ? "assertive" : "polite"}
-          aria-atomic="true"
+        <dialog
+          ref={notificationRef}
+          className={`contact-modal ${submissionStatus.type}`}
+          aria-labelledby="contact-modal-title"
+          aria-describedby="contact-modal-message"
+          onClose={() => setSubmissionStatus(null)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
         >
-          <span className="contact-toast-icon" aria-hidden="true">
+          <span className="contact-modal-icon" aria-hidden="true">
             {submissionStatus.type === "success" ? "✓" : "!"}
           </span>
-          <div className="contact-toast-content">
-            <strong>
+          <div className="contact-modal-content">
+            <strong id="contact-modal-title">
               {submissionStatus.type === "success" ? "Message sent" : "Message not sent"}
             </strong>
-            <p>{submissionStatus.message}</p>
+            <p id="contact-modal-message">{submissionStatus.message}</p>
           </div>
           <button
             type="button"
-            className="contact-toast-close"
-            aria-label="Dismiss notification"
-            onClick={() => setSubmissionStatus(null)}
+            className="contact-modal-close"
+            aria-label="Close notification"
+            onClick={() => notificationRef.current?.close()}
           >
             ×
           </button>
-        </div>,
+        </dialog>,
         document.body,
       )}
     </section>
