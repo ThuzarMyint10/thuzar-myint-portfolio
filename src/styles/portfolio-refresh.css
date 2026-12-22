@@ -191,15 +191,14 @@ h4 {
 
 .about-section {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
   grid-template-areas:
-    "badge avatar"
     "title avatar"
     "role avatar"
     "bio avatar"
+    "actions avatar"
     "stats stats"
-    "pills pills"
-    "actions actions";
+    "pills pills";
   align-content: center;
   align-items: center;
   column-gap: clamp(2rem, 7vw, 7rem);
@@ -212,57 +211,31 @@ h4 {
 
 .about-avatar {
   grid-area: avatar;
+  align-self: center;
   justify-self: end;
   margin: 0;
 }
 
 .about-avatar .avatar-wrapper {
   position: relative;
-  width: clamp(190px, 23vw, 280px);
+  width: clamp(220px, 27vw, 320px);
   height: auto;
-  aspect-ratio: .82;
-  padding: 0;
-  border-radius: 22px;
-  background: transparent;
-  box-shadow: 0 22px 48px rgba(39, 52, 43, .14);
+  aspect-ratio: 1;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b8ef48, #8dbd37);
+  box-shadow: 0 16px 42px rgba(39, 52, 43, .16);
   animation: portrait-float 7s ease-in-out infinite;
 }
 
 .about-avatar .avatar-image-container {
-  border-radius: 22px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
   background: #e5e3d9;
 }
 
 .about-avatar .avatar-image {
-  object-position: center 16%;
-}
-
-.about-avatar .avatar-wrapper::after {
-  display: none;
-}
-
-.about-badge-wrap {
-  grid-area: badge;
-  margin-bottom: 1.35rem;
-}
-
-.about-badge {
-  gap: 10px;
-  padding: 8px 13px;
-  border: 1px solid rgba(49, 95, 70, .13);
-  border-radius: 999px;
-  background: rgba(49, 95, 70, .055);
-  color: var(--primary-dark);
-  font-family: Inter, "Aptos", "Segoe UI", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .1em;
-}
-
-.about-badge-dot {
-  width: 7px;
-  height: 7px;
-  background: #668b62;
+  object-position: center 12%;
 }
 
 .about-title {
@@ -271,10 +244,10 @@ h4 {
   margin: 0 0 .65rem;
   background: none;
   color: var(--title);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3.35rem, 6.3vw, 6rem);
-  font-weight: 500;
-  letter-spacing: -.065em;
+  font-family: Inter, "Aptos", "Segoe UI", sans-serif;
+  font-size: clamp(3rem, 6.2vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
   line-height: .98;
   -webkit-text-fill-color: currentColor;
 }
@@ -297,51 +270,63 @@ h4 {
 .about-bio {
   grid-area: bio;
   max-width: 620px;
-  margin: 0 0 1.65rem;
+  margin: 0 0 1.25rem;
   color: var(--text2);
-  font-size: 15px;
-  line-height: 1.85;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.about-actions {
+  grid-area: actions;
+  width: max-content;
+  justify-content: flex-start;
+  margin-bottom: 1.8rem;
 }
 
 .about-stats {
   grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
-  justify-content: space-evenly;
-  gap: 0;
-  margin-bottom: 1.4rem;
+  gap: 14px;
+  margin-bottom: 1.25rem;
 }
 
 .about-stat {
-  align-items: flex-start;
-  padding-inline: 1.15rem;
-  border-left: 1px solid var(--border2);
-}
-
-.about-stat:first-child {
-  padding-left: 0;
-  border-left: 0;
+  min-height: 100px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface2);
+  box-shadow: 0 8px 24px rgba(38, 53, 45, .035);
 }
 
 .stat-value {
-  color: var(--primary-dark);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.5rem;
-  font-weight: 600;
+  color: #69952f;
+  font-family: Inter, "Aptos", "Segoe UI", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
 }
 
 .stat-label {
   color: var(--text2);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .04em;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
 }
 
 .about-pills {
   grid-area: pills;
   width: 100%;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 8px;
   max-width: none;
-  margin-bottom: 1.6rem;
+  margin-bottom: 0;
 }
 
 .about-actions {
@@ -676,12 +661,12 @@ h4 {
   }
 
   .about-section {
-    grid-template-columns: minmax(0, 1fr) minmax(240px, .75fr);
-    column-gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, .7fr);
+    column-gap: 2rem;
   }
 
   .about-avatar .avatar-wrapper {
-    width: clamp(170px, 24vw, 220px);
+    width: clamp(180px, 24vw, 240px);
   }
 }
 
@@ -693,14 +678,13 @@ h4 {
   .about-section {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "avatar"
-      "badge"
       "title"
       "role"
       "bio"
+      "actions"
+      "avatar"
       "stats"
-      "pills"
-      "actions";
+      "pills";
     justify-items: center;
     min-height: auto;
     padding-top: 6rem;
@@ -710,38 +694,49 @@ h4 {
 
   .about-avatar {
     justify-self: center;
-    margin: 0 0 2rem;
+    margin: 0 0 1.5rem;
   }
 
   .about-avatar .avatar-wrapper {
     width: min(52vw, 180px);
   }
 
-  .about-badge-wrap {
-    margin-bottom: 1rem;
-  }
-
   .about-title {
     font-size: clamp(3rem, 12vw, 4.5rem);
+    text-align: center;
+  }
+
+  .about-typewriter,
+  .about-bio {
+    text-align: center;
   }
 
   .about-bio {
     max-width: 540px;
   }
 
-  .about-stats,
-  .about-pills,
-  .about-actions {
+  .about-actions,
+  .about-pills {
     justify-content: center;
   }
 
   .about-stat {
-    align-items: center;
-    padding-inline: .8rem;
+    min-height: 92px;
+    padding: 12px 6px;
+  }
+
+  .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .stat-label {
+    font-size: 10px;
   }
 
   .about-actions {
+    width: 100%;
     gap: 9px;
+    margin-bottom: 1.5rem;
   }
 
   .primary-btn,

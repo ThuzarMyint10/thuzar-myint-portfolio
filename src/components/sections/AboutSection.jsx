@@ -14,54 +14,19 @@ function AboutSection() {
 
   return (
     <section id="about" className="section about-section">
-      {/* Avatar */}
-      <div className="reveal about-avatar">
-        <Avatar />
-      </div>
-
-      {/* Badge */}
-      <div className="reveal d1 about-badge-wrap">
-        <span className="about-badge">
-          <span className="about-badge-dot" />
-          {ABOUT_DATA.badge}
-        </span>
-      </div>
-
-      {/* Name */}
       <h1 className="reveal d2 about-title">
         {ABOUT_DATA.name}
       </h1>
 
-      {/* Typewriter */}
       <div className="reveal d3 about-typewriter">
         {typed}
         <span className="cursor">|</span>
       </div>
 
-      {/* Bio */}
       <p className="reveal d4 about-bio">
         {ABOUT_DATA.bio}
       </p>
 
-      {/* Stats */}
-      <div className="reveal d4 about-stats">
-        {ABOUT_DATA.stats.map(([v, l]) => (
-          <div key={l} className="about-stat">
-            <div className="stat-value">{v}</div>
-
-            <div className="stat-label">{l}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Tech Pills */}
-      <div className="reveal about-pills">
-        {TECH_PILLS.map((p) => (
-          <TechPill key={p.label} {...p} />
-        ))}
-      </div>
-
-      {/* Buttons */}
       <div className="reveal about-actions">
         <button
           className="primary-btn"
@@ -76,9 +41,26 @@ function AboutSection() {
         >
           Get In Touch
         </button>
-
       </div>
 
+      <div className="reveal about-avatar">
+        <Avatar />
+      </div>
+
+      <div className="reveal d4 about-stats">
+        {ABOUT_DATA.stats.map(([v, l]) => (
+          <div key={l} className="about-stat">
+            <div className="stat-value">{v}</div>
+            <div className="stat-label">{l}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="reveal about-pills">
+        {TECH_PILLS.map((p) => (
+          <TechPill key={p.label} {...p} />
+        ))}
+      </div>
     </section>
   );
 }
